@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Patrol for Mac | BattleBudy</title>
+<meta name="description" content="Snow Patrol for Mac: posts to the GroupMe snow group when a snowstorm hits your Favorited live, and shows where it's snowing in OBS. Download and setup guide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='none' stroke='%23c9ab6b' stroke-width='6'%3E%3Ccircle cx='36' cy='36' r='18'/%3E%3Cpath d='M36 4v16M36 52v16M4 36h16M52 36h16'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="brand" href="../">
+  <svg class="reticle" viewBox="0 0 72 72" fill="none" stroke="#c9ab6b" stroke-width="4" aria-hidden="true">
+    <circle cx="36" cy="36" r="18"/>
+    <path d="M36 4v16M36 52v16M4 36h16M52 36h16"/>
+    <circle cx="36" cy="36" r="2" fill="#ff6a2b" stroke="none"/>
+  </svg>
+  <div>
+    <h1>Battle<span>Budy</span></h1>
+    <p class="tagline">Snow Patrol for Mac</p>
+  </div>
+</a>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  - The download button points at "Snow Patrol for Mac.zip" in this folder. To release a new
+    version, replace that file, then update the SHA-256 line under the button
+    (in Terminal: shasum -a 256 "Snow Patrol for Mac.zip").
+  - Pictures live in snowpatrol/img/.
+-->
+
+<main class="guide">
+
+<p class="lead">Snow Patrol posts your name to the GroupMe snow group when a snowstorm hits your Favorited live, and shows a &#10052;&#65039; Snow Patrol box on your stream listing where others reported snow. Setup takes about 20 minutes, once.</p>
+
+<ul class="apps">
+  <li>
+    <a class="app" href="Snow%20Patrol%20for%20Mac.zip" download>
+      <span>
+        <span class="name">Snow Patrol for Mac</span>
+        <span class="desc">Version 1.0.0 &middot; zip, 0.9 MB &middot; includes this guide as a PDF and a README</span>
+        <span class="hash">SHA-256: 822fda92d2c37d1d69c376a09504fc60ec474bb63556cf96243fa7bcba68b143</span>
+      </span>
+      <span class="action">Download</span>
+    </a>
+  </li>
+</ul>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#before">Before you start</a>
+  <a href="#node">1. Node.js</a>
+  <a href="#start">2. Start Snow Patrol</a>
+  <a href="#studio">3. Favorited Studio</a>
+  <a href="#groupme">4. GroupMe</a>
+  <a href="#posting">5. What it posts</a>
+  <a href="#obs-size">6. OBS size</a>
+  <a href="#overlay">7. OBS overlay</a>
+  <a href="#vcam">8. Virtual Camera</a>
+  <a href="#every-time">Every time you stream</a>
+  <a href="#problems">Fixing problems</a>
+</nav>
+
+<h2>What you're setting up</h2>
+<ul>
+  <li><strong>Posting:</strong> when a snowstorm starts on your live, Snow Patrol posts your message (your Favorited name by default) to the snow group, from your own GroupMe account. Once per storm.</li>
+  <li><strong>The overlay:</strong> a box in OBS that lists the lives people reported snow in, newest first, with the level and how many reports. It hides itself when nobody has reported snow.</li>
+  <li><strong>Phone-shaped stream:</strong> OBS set to the same tall 1080 &times; 1920 layout battlebudy_ uses, so it fills a phone screen.</li>
+</ul>
+<figure><img src="img/overlay-box.png" width="1028" height="347" alt="The Snow Patrol overlay with sample reports: battlebudy_ level 2, MARY level 9, Baby_corgi"><figcaption>The Snow Patrol box (sample names).</figcaption></figure>
+
+<h2 id="before">Before you start</h2>
+<table>
+  <thead><tr><th>You need</th><th>Where it comes from</th></tr></thead>
+  <tbody>
+    <tr><td>The <strong>Snow Patrol for Mac</strong> zip</td><td>The Download button above</td></tr>
+    <tr><td>Favorited Studio for Mac</td><td><a href="https://www.favorited.com/studio/download">favorited.com/studio/download</a> (Apple Silicon for M-series Macs)</td></tr>
+    <tr><td>OBS Studio (free)</td><td><a href="https://obsproject.com">obsproject.com</a></td></tr>
+    <tr><td>Node.js (free)</td><td><a href="https://nodejs.org/en/download">nodejs.org</a>, Step 1 below</td></tr>
+    <tr><td>A GroupMe account in the snow group</td><td>The GroupMe app</td></tr>
+  </tbody>
+</table>
+<p>When you unzip the file you get a folder called <strong>Snow Patrol</strong>. Move it to where it will stay <strong>before</strong> you turn on &ldquo;Start Snow Patrol when I log in&rdquo; (see <a href="#every-time">Every time you stream</a>): the <strong>Applications</strong> folder in your home folder is a good place (in Finder: <strong>Go &rarr; Home</strong>, then <strong>Applications</strong>; make it if it isn't there). Documents works too, but macOS may then ask whether <strong>node</strong> can access your Documents folder: click <strong>Allow</strong>.</p>
+
+<h2 id="node">Step 1: Install Node.js</h2>
+<p>Snow Patrol runs on Node.js, a free program. You only install it once.</p>
+<ol>
+  <li>Go to <a href="https://nodejs.org/en/download">nodejs.org/en/download</a>. Scroll down to <strong>Or get a prebuilt Node.js&reg; for macOS</strong> and click <strong>macOS Installer (.pkg)</strong>. (The top of that page shows commands for Terminal: you don't need them.)</li>
+  <li>Open the downloaded <strong>.pkg</strong> file and click <strong>Continue</strong> through the installer, like any other app.</li>
+  <li>That's it. You won't see a Node.js icon anywhere: it works in the background.</li>
+</ol>
+<figure><img src="img/nodejs-pkg.png" width="1640" height="280" alt="nodejs.org download page: Or get a prebuilt Node.js for macOS, with the macOS Installer (.pkg) button"></figure>
+<p class="note">Snow Patrol needs Node.js <strong>18 or newer</strong>. To check, open Terminal and type <code>node -v</code>. If you already use Homebrew, <code>brew install node</code> works too. If Node.js is missing, the Start Snow Patrol window says so and opens nodejs.org for you.</p>
+
+<h2 id="start">Step 2: Start Snow Patrol</h2>
+<ol>
+  <li>Open the <strong>Snow Patrol</strong> folder and double-click <strong>Start Snow Patrol</strong>.</li>
+  <li>The first time, your Mac will probably say it can't check the file and won't open it. That's normal for files from the internet. To allow it:
+    <ol>
+      <li>Click <strong>Done</strong> on that message.</li>
+      <li>Open the <strong>Apple menu &rarr; System Settings &rarr; Privacy &amp; Security</strong>.</li>
+      <li>Scroll down to the <strong>Security</strong> part. Next to &ldquo;Start Snow Patrol&rdquo; was blocked, click <strong>Open Anyway</strong>, then enter your Mac password.</li>
+      <li>Double-click <strong>Start Snow Patrol</strong> again and click <strong>Open</strong>.</li>
+    </ol>
+  </li>
+  <li>A black Terminal window opens. <strong>Leave it open</strong> while you stream: closing it stops Snow Patrol. (<a href="#every-time">Every time you stream</a> shows how to make it start by itself instead.)</li>
+  <li>Your browser opens the Snow Patrol settings page at <strong>http://localhost:6767/</strong>. Bookmark it.</li>
+</ol>
+<figure><img src="img/finder-folder.jpg" width="1199" height="288" alt="The Snow Patrol folder in Finder with Start Snow Patrol.command selected"></figure>
+<figure><img src="img/terminal.jpg" width="923" height="226" alt="The Terminal window Start Snow Patrol opens, saying Snow Patrol is running"></figure>
+<figure><img src="img/gatekeeper.png" width="810" height="350" alt="System Settings, Privacy and Security, with the Open Anyway button for Start Snow Patrol"></figure>
+<p class="note">On older macOS (before 15, Sequoia): right-click <strong>Start Snow Patrol</strong>, choose <strong>Open</strong>, then click <strong>Open</strong> again.</p>
+
+<h2 id="studio">Step 3: Connect Favorited Studio</h2>
+<p>Favorited Studio's <strong>Event Bridge</strong> tells Snow Patrol when a snowstorm hits your live.</p>
+<p>The first time Studio opens it shows <strong>App Permissions</strong>. Screen recording isn't needed for Snow Patrol: click <strong>continue</strong>. Then scan the login QR code with the Favorited app on your phone (the code expires after 5 minutes).</p>
+<figure class="narrow"><img src="img/studio-permissions.jpg" width="420" height="390" alt="Favorited Studio's first-launch App Permissions screen with the continue button"></figure>
+<ol>
+  <li>In Favorited Studio, click the gear button under the preview to open <strong>Settings &rarr; Developer</strong>.</li>
+  <li>Turn on <strong>Event Bridge</strong>.</li>
+  <li>The Port box appears and should say <strong>6767</strong>.</li>
+  <li>Click <strong>save changes</strong>.</li>
+</ol>
+<figure><img src="img/studio-event-bridge.jpg" width="1200" height="800" alt="Favorited Studio settings, Developer: Event Bridge switched on, Port 6767, save changes"></figure>
+<p>The Status box at the top of the settings page shows <strong>Favorited Studio: connected</strong> with a green dot once Studio sends something: go live, or open your live in Studio. Studio sends nothing until then, so &ldquo;no events yet&rdquo; is normal before your first live. Your Favorited username then fills in by itself.</p>
+<p>When everything is set up (Steps 3 to 5), the settings page looks like this, with four green dots in Status:</p>
+<figure class="narrow"><img src="img/settings-overview.png" width="900" height="1330" alt="The Snow Patrol settings page with Favorited Studio and GroupMe connected"></figure>
+
+<h2 id="groupme">Step 4: Connect GroupMe</h2>
+<p>Snow Patrol reads and posts with your own GroupMe account, using a private key called an access token.</p>
+<ol>
+  <li>Go to <a href="https://dev.groupme.com/account/access-token">dev.groupme.com/account/access-token</a> and log in with your GroupMe account if it asks.</li>
+  <li>On the <strong>Access token</strong> page, click <strong>Copy</strong> next to the dotted box. (You don't need to click Show.)</li>
+  <li>In the Snow Patrol settings page, paste it under <strong>2. GroupMe</strong> and click <strong>Connect</strong>.</li>
+  <li>Pick the snow group in <strong>Snow group</strong>. It usually picks it by itself.</li>
+</ol>
+<figure class="narrow"><img src="img/groupme-token.png" width="700" height="415" alt="The GroupMe Developers Access token page, with the hidden token box and the Show and Copy buttons outlined"></figure>
+<p class="note">The token works like a password: don't send it to anyone or post it. It is saved only on your Mac.</p>
+
+<h2 id="posting">Step 5: Choose what it posts</h2>
+<p>By default Snow Patrol posts just your Favorited name, which is how the group reports a live. Change it under <strong>3. Posting when a storm hits your live</strong>.</p>
+<table>
+  <thead><tr><th>Write this</th><th>It becomes</th></tr></thead>
+  <tbody>
+    <tr><td><code>{me}</code></td><td>Your Favorited username</td></tr>
+    <tr><td><code>{level}</code></td><td>The storm level, like 2</td></tr>
+    <tr><td><code>{name}</code></td><td>The storm name, like light snow</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>{me} LVL {level}</code> posts something like <strong>yourname LVL 2</strong>, which the overlay reads with its level.</li>
+  <li>Tick <strong>Also post when the storm gets stronger</strong> to post again when the level goes up.</li>
+  <li><strong>Show what would be posted</strong> shows the message without posting anything. Use it to check your wording. Until Studio has seen your live the message is empty: type your Favorited username in step 1 of the settings page to try it sooner.</li>
+  <li>Untick <strong>Post to the group when a snowstorm starts on my live</strong> to stop posting. The overlay keeps working.</li>
+</ul>
+<figure><img src="img/posting.png" width="1552" height="666" alt="The posting settings, with the result of Show what would be posted: It would post battlebudy_"></figure>
+
+<h2 id="obs-size">Step 6: Set OBS to the phone size</h2>
+<p>Viewers watch Favorited on phones, held upright. battlebudy_'s OBS is set to a tall <strong>1080 &times; 1920</strong> picture at <strong>30 frames per second</strong>, so the stream fills the whole phone screen. Use the same numbers.</p>
+<p>The first time OBS opens it shows <strong>Review App Permissions</strong> (click <strong>Continue</strong>) and then the <strong>Auto-Configuration Wizard</strong> (click <strong>Cancel</strong>: you set everything by hand below).</p>
+<ol>
+  <li>In OBS, open the <strong>OBS</strong> menu at the top left of the screen and click <strong>Preferences&hellip;</strong> (or click <strong>Settings</strong> in the <strong>Controls</strong> box at the bottom right).</li>
+  <li>Click <strong>Video</strong> on the left and set:
+    <table>
+      <thead><tr><th>Setting</th><th>Set it to</th></tr></thead>
+      <tbody>
+        <tr><td>Base (Canvas) Resolution</td><td><strong>1080x1920</strong> (type it in)</td></tr>
+        <tr><td>Output (Scaled) Resolution</td><td><strong>1080x1920</strong> (type it in)</td></tr>
+        <tr><td>Common FPS Values</td><td><strong>30</strong></td></tr>
+      </tbody>
+    </table>
+    OBS then shows Aspect Ratio 9:16.
+    <figure><img src="img/obs-video.jpg" width="986" height="774" alt="OBS Settings, Video tab: Base and Output resolution 1080x1920, Aspect Ratio 9:16, Common FPS Values 30"></figure>
+  </li>
+  <li>Click <strong>Output</strong> on the left. With <strong>Output Mode: Simple</strong>, set <strong>Video Bitrate</strong> to <strong>7600 Kbps</strong> and <strong>Video Encoder</strong> to <strong>Hardware (Apple, H.264)</strong>. These match battlebudy_'s settings; they only matter if you record or stream straight from OBS.
+    <figure><img src="img/obs-output.jpg" width="1254" height="446" alt="OBS Settings, Output tab: Output Mode Simple, Video Bitrate 7600 Kbps, Video Encoder Hardware (Apple, H.264)"></figure>
+  </li>
+  <li>Click <strong>OK</strong>. The OBS preview turns into a tall, phone-shaped rectangle.</li>
+</ol>
+<p>Anything already in your scenes was placed for a wide screen. Drag and resize it to fit the tall frame: hold <strong>Shift</strong> while dragging a corner to resize freely.</p>
+
+<h2 id="overlay">Step 7: Add the Snow Patrol overlay to OBS</h2>
+<ol>
+  <li>In the <strong>Sources</strong> box at the bottom of OBS, click <strong>+</strong>. In the <strong>Add Source</strong> window, click <strong>Browser</strong>, then <strong>Add a new Browser</strong>.</li>
+  <li>OBS adds a source called <strong>Browser</strong> and opens its properties straight away. (To call it <strong>Snow Patrol</strong>, right-click it in Sources later and choose <strong>Rename&hellip;</strong>.)</li>
+  <li>Fill in the box that opens:
+    <table>
+      <thead><tr><th>Setting</th><th>Set it to</th></tr></thead>
+      <tbody>
+        <tr><td>URL</td><td><strong>http://localhost:6767/overlay</strong></td></tr>
+        <tr><td>Width</td><td><strong>1040</strong></td></tr>
+        <tr><td>Height</td><td><strong>900</strong></td></tr>
+      </tbody>
+    </table>
+    <figure><img src="img/obs-browser-properties.jpg" width="1149" height="478" alt="OBS Browser source properties: URL http://localhost:6767/overlay, Width 1040, Height 900"></figure>
+  </li>
+  <li>Click <strong>OK</strong>. You won't see anything yet: the box hides itself until someone reports snow.</li>
+  <li>To put it exactly where battlebudy_ has it, right-click <strong>Snow Patrol</strong> in Sources and choose <strong>Transform &rarr; Edit Transform</strong> (or press <strong>Command + E</strong>), then set:
+    <table>
+      <thead><tr><th>Setting</th><th>Set it to</th></tr></thead>
+      <tbody>
+        <tr><td>Position</td><td><strong>101</strong> and <strong>834</strong></td></tr>
+        <tr><td>Size</td><td><strong>870</strong> and <strong>753</strong></td></tr>
+      </tbody>
+    </table>
+    <figure class="narrow"><img src="img/obs-edit-transform.jpg" width="881" height="764" alt="OBS Edit Transform for Snow Patrol: X 101, Y 834, Width 870, Height 753"></figure>
+  </li>
+</ol>
+<p>That puts the box across the middle of the screen, a little below halfway down. Keep <strong>Snow Patrol</strong> above your background in the Sources list, or the background covers it.</p>
+<figure><img src="img/obs-placement.jpg" width="1106" height="694" alt="The OBS preview with Snow Patrol selected: 101 px from the left, 834 px from the top, sample reports showing"></figure>
+<p class="note">To see the box while you place it, temporarily change the URL to <strong>http://localhost:6767/overlay?preview=1</strong> (sample names). Change it back afterwards.</p>
+
+<h2 id="vcam">Step 8: Send OBS into Favorited Studio</h2>
+<p>battlebudy_ goes live from Favorited Studio and uses OBS as the camera, through OBS's <strong>Virtual Camera</strong>.</p>
+<ol>
+  <li>In OBS, click <strong>Start Virtual Camera</strong> in the <strong>Controls</strong> box at the bottom right.</li>
+  <li>The first time, your Mac asks to allow the OBS camera extension. Click <strong>Open System Settings</strong>, turn on <strong>OBS</strong> (under <strong>General &rarr; Login Items &amp; Extensions &rarr; Camera Extensions</strong> on macOS 15), and enter your Mac password. Then click <strong>Start Virtual Camera</strong> again.</li>
+  <li>In Favorited Studio, choose <strong>OBS Virtual Camera</strong> as your camera.</li>
+</ol>
+<figure class="tiny"><img src="img/obs-controls.jpg" width="254" height="272" alt="The OBS Controls box with the Start Virtual Camera button"></figure>
+<p>Start the Virtual Camera every time you stream, before you go live in Studio.</p>
+
+<h2 id="every-time">Every time you stream</h2>
+<ol>
+  <li>Make sure Snow Patrol is running (the settings page opens at http://localhost:6767/).</li>
+  <li>Open OBS and click <strong>Start Virtual Camera</strong>.</li>
+  <li>Go live in Favorited Studio.</li>
+</ol>
+<p>To skip step 1 for good, tick <strong>Start Snow Patrol when I log in to this Mac</strong> at the bottom of the settings page. From your next login it runs quietly in the background, with no Terminal window.</p>
+<p>macOS then shows a <strong>Background Items Added</strong> notice: that's Snow Patrol (it may be listed as <strong>node</strong>). Leave it on under <strong>System Settings &rarr; General &rarr; Login Items &amp; Extensions &rarr; Allow in the Background</strong>, or it won't start. Unticking the box stops Snow Patrol straight away and it no longer starts at login.</p>
+<figure><img src="img/start-by-itself.png" width="1552" height="346" alt="Start by itself: Start Snow Patrol when I log in to this Mac, ticked"></figure>
+
+<h2 id="problems">Fixing problems</h2>
+<table>
+  <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>The settings page won't open</td><td>Snow Patrol isn't running. Double-click <strong>Start Snow Patrol</strong>.</td></tr>
+    <tr><td>&ldquo;Favorited Studio: no events yet&rdquo;</td><td>Check <strong>Settings &rarr; Developer</strong>: Event Bridge on, port 6767, saved. Then go live or open your live in Studio.</td></tr>
+    <tr><td>&ldquo;GroupMe says the token is wrong&rdquo;</td><td>Copy the token again from dev.groupme.com and click <strong>Connect</strong>.</td></tr>
+    <tr><td>&ldquo;Port 6767 is already in use&rdquo;</td><td>Snow Patrol is already running (for example because it starts at login). Just open http://localhost:6767/.</td></tr>
+    <tr><td>The overlay never shows</td><td>Nobody has reported snow lately, which is normal. Add <strong>?always=1</strong> to the end of the URL to keep it on screen.</td></tr>
+    <tr><td>It didn't post when a storm hit</td><td>Look at <strong>Activity</strong> at the bottom of the settings page: it says what happened and why.</td></tr>
+    <tr><td>It stopped starting at login after a Node.js update</td><td>Untick and tick <strong>Start Snow Patrol when I log in to this Mac</strong> again.</td></tr>
+  </tbody>
+</table>
+<p>Your settings and the activity log are kept in <strong>~/Library/Application Support/Snow Patrol/</strong>.</p>
+
+</main>
+
+<footer>Snow Patrol was made by battlebudy for Favorited streamers. It only talks to Favorited Studio on your own Mac and to GroupMe with your own account. Only install apps from sources you trust.</footer>
+
+</body>
+</html>

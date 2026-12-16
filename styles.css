@@ -109,6 +109,31 @@ a.app:focus-visible .action { color: var(--signal); }
 .search-status a { color: var(--sand); }
 [hidden] { display: none !important; }
 
+/* Guide pages (Snow Patrol) */
+.guide { max-width: 820px; }
+.guide .lead { margin: 0 0 24px; font-size: 1.15rem; }
+.guide h2 { margin-top: 52px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.guide p, .guide li { color: var(--text); }
+.guide ol, .guide ul { padding-left: 1.4em; }
+.guide li { margin: 6px 0; }
+.guide li > ol { margin: 6px 0; }
+.guide strong { color: #fff; }
+.guide a:not(.app) { color: var(--sand); }
+.guide code { padding: 1px 6px; background: var(--panel); border: 1px solid var(--line); font-family: Consolas, "Courier New", monospace; font-size: 0.9em; }
+.guide .note { margin: 12px 0; font-size: 1rem; }
+.guide table { width: 100%; margin: 12px 0 16px; border-collapse: collapse; background: var(--panel); font-size: 1rem; }
+.guide th, .guide td { padding: 10px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.guide th { color: var(--sand); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.guide figure { margin: 16px 0 20px; }
+.guide figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+.guide figure.narrow img { max-width: min(100%, 460px); }
+.guide figure.tiny img { max-width: 220px; }
+.guide figcaption { margin-top: 6px; color: var(--muted); font-size: 0.9rem; }
+.guide .apps { margin: 0 0 28px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.toc a { padding: 6px 12px; background: var(--panel); border-left: 3px solid var(--sand); color: var(--text); font-size: 0.9rem; text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { background: var(--panel-hi); outline: none; border-left-color: var(--signal); }
+
 footer { margin-top: 56px; color: var(--muted); font-size: 0.9rem; max-width: 60ch; }
 
 @media (max-width: 560px) {
