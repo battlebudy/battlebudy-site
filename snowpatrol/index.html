@@ -40,7 +40,7 @@
       <span>
         <span class="name">Snow Patrol for Mac</span>
         <span class="desc">Version 1.0.0 &middot; zip, 0.9 MB &middot; includes this guide as a PDF and a README</span>
-        <span class="hash">SHA-256: 822fda92d2c37d1d69c376a09504fc60ec474bb63556cf96243fa7bcba68b143</span>
+        <span class="hash">SHA-256: 4830d92f6c93355d22fcf652623c30979ea20b579c84fc2b0b633bda3c101217</span>
       </span>
       <span class="action">Download</span>
     </a>
@@ -113,6 +113,7 @@
 
 <h2 id="studio">Step 3: Connect Favorited Studio</h2>
 <p>Favorited Studio's <strong>Event Bridge</strong> tells Snow Patrol when a snowstorm hits your live.</p>
+<p>If you're installing Studio for the first time, open the downloaded <strong>.dmg</strong> and drag <strong>Favorited Studio</strong> into <strong>Applications</strong>, then eject the disk image and open Studio from Applications. Don't run it from the disk image window: Studio and its settings disappear when the disk image is ejected or the Mac restarts.</p>
 <p>The first time Studio opens it shows <strong>App Permissions</strong>. Screen recording isn't needed for Snow Patrol: click <strong>continue</strong>. Then scan the login QR code with the Favorited app on your phone (the code expires after 5 minutes).</p>
 <figure class="narrow"><img src="img/studio-permissions.jpg" width="420" height="390" alt="Favorited Studio's first-launch App Permissions screen with the continue button"></figure>
 <ol>
@@ -122,8 +123,8 @@
   <li>Click <strong>save changes</strong>.</li>
 </ol>
 <figure><img src="img/studio-event-bridge.jpg" width="1200" height="800" alt="Favorited Studio settings, Developer: Event Bridge switched on, Port 6767, save changes"></figure>
-<p>The Status box at the top of the settings page shows <strong>Favorited Studio: connected</strong> with a green dot once Studio sends something: go live, or open your live in Studio. Studio sends nothing until then, so &ldquo;no events yet&rdquo; is normal before your first live. Your Favorited username then fills in by itself.</p>
-<p>When everything is set up (Steps 3 to 5), the settings page looks like this, with four green dots in Status:</p>
+<p><strong>Until you go live, the first dot in Status stays orange</strong> and says <strong>Favorited Studio: no events yet</strong>. That's normal: Studio only sends events while you're live, even with Event Bridge on and you signed in. The other dots can already be green. When you go live, it turns green within a few seconds (<strong>Favorited Studio: connected</strong>) and your Favorited username fills in by itself.</p>
+<p>Once everything is set up (Steps 3 to 5) <strong>and you're live</strong>, the settings page looks like this, with four green dots in Status. Before you go live you'll see an orange first dot instead.</p>
 <figure class="narrow"><img src="img/settings-overview.png" width="900" height="1330" alt="The Snow Patrol settings page with Favorited Studio and GroupMe connected"></figure>
 
 <h2 id="groupme">Step 4: Connect GroupMe</h2>
@@ -235,7 +236,7 @@
   <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
   <tbody>
     <tr><td>The settings page won't open</td><td>Snow Patrol isn't running. Double-click <strong>Start Snow Patrol</strong>.</td></tr>
-    <tr><td>&ldquo;Favorited Studio: no events yet&rdquo;</td><td>Check <strong>Settings &rarr; Developer</strong>: Event Bridge on, port 6767, saved. Then go live or open your live in Studio.</td></tr>
+    <tr><td>&ldquo;Favorited Studio: no events yet&rdquo;</td><td>Check <strong>Settings &rarr; Developer</strong>: Event Bridge on, port 6767, saved. This is normal until you go live. If it stays orange while you're live, check that Studio was opened from Applications, not the disk image.</td></tr>
     <tr><td>&ldquo;GroupMe says the token is wrong&rdquo;</td><td>Copy the token again from dev.groupme.com and click <strong>Connect</strong>.</td></tr>
     <tr><td>&ldquo;Port 6767 is already in use&rdquo;</td><td>Snow Patrol is already running (for example because it starts at login). Just open http://localhost:6767/.</td></tr>
     <tr><td>The overlay never shows</td><td>Nobody has reported snow lately, which is normal. Add <strong>?always=1</strong> to the end of the URL to keep it on screen.</td></tr>
