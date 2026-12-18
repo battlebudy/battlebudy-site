@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream on Favorited with OBS and SteelSeries Sonar | BattleBudy</title>
+<meta name="description" content="A beginner's guide to going live on Favorited from a Windows PC: Favorited Studio, OBS Studio and SteelSeries Sonar, set up step by step for a phone-shaped stream.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='none' stroke='%23c9ab6b' stroke-width='6'%3E%3Ccircle cx='36' cy='36' r='18'/%3E%3Cpath d='M36 4v16M36 52v16M4 36h16M52 36h16'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  .flow { display: grid; gap: 10px; margin: 18px 0; }
+  .flow div { border: 1px solid rgba(201, 171, 107, .35); border-radius: 12px; padding: 12px 14px; background: rgba(255, 255, 255, .03); }
+  .flow b { color: #c9ab6b; }
+</style>
+</head>
+<body>
+
+<a class="brand" href="../">
+  <svg class="reticle" viewBox="0 0 72 72" fill="none" stroke="#c9ab6b" stroke-width="4" aria-hidden="true">
+    <circle cx="36" cy="36" r="18"/>
+    <path d="M36 4v16M36 52v16M4 36h16M52 36h16"/>
+    <circle cx="36" cy="36" r="2" fill="#ff6a2b" stroke="none"/>
+  </svg>
+  <div>
+    <h1>Battle<span>Budy</span></h1>
+    <p class="tagline">Stream on Favorited with OBS and Sonar</p>
+  </div>
+</a>
+
+<!--
+  HOW TO EDIT THIS PAGE
+  - Plain HTML, styled by ../styles.css (class "guide" on <main>).
+  - OBS / Studio pictures are shared with the Snow Patrol guide (../snowpatrol/img/).
+-->
+
+<main class="guide">
+
+<p class="lead">Never streamed from a computer before? This guide sets up a Windows PC to go live on Favorited the way I do: <strong>OBS</strong> builds what viewers see, <strong>SteelSeries Sonar</strong> mixes what they hear, and <strong>Favorited Studio</strong> sends it live. Everything here is free. Plan on about an hour the first time.</p>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#how">How it fits together</a>
+  <a href="#before">Before you start</a>
+  <a href="#studio">1. Favorited Studio</a>
+  <a href="#obs">2. OBS: phone size</a>
+  <a href="#scene">3. OBS: your first scene</a>
+  <a href="#vcam">4. OBS into Studio</a>
+  <a href="#sonar">5. Sonar</a>
+  <a href="#sound">6. Sound into Studio</a>
+  <a href="#test">7. Test before you go live</a>
+  <a href="#every-time">Every time you stream</a>
+  <a href="#problems">Fixing problems</a>
+</nav>
+
+<h2 id="how">How it fits together</h2>
+<p>Favorited Studio can stream your webcam on its own, but OBS lets you build a proper stream: your camera, your game, pictures, text and alerts, arranged however you like. Sonar does the same job for sound.</p>
+<div class="flow">
+  <div><b>Picture:</b> camera, game, images and alerts &rarr; <strong>OBS</strong> arranges them in a tall, phone-shaped frame &rarr; OBS's <strong>Virtual Camera</strong> &rarr; <strong>Favorited Studio</strong> uses it as its camera &rarr; your viewers.</div>
+  <div><b>Sound:</b> your mic, game, music and alert sounds &rarr; <strong>Sonar</strong> mixes them into one &ldquo;Stream&rdquo; mix &rarr; <strong>Favorited Studio</strong> uses it as its microphone &rarr; your viewers.</div>
+</div>
+<p class="note">The important part: <strong>OBS's Virtual Camera carries picture only, never sound.</strong> That's why the sound goes through Sonar into Studio separately.</p>
+
+<h2 id="before">Before you start</h2>
+<table>
+  <thead><tr><th>You need</th><th>Where it comes from</th></tr></thead>
+  <tbody>
+    <tr><td>A Windows 10 or 11 PC</td><td>Sonar is Windows only. (On a Mac, skip Sonar: pick your mic in Studio instead.)</td></tr>
+    <tr><td>A Favorited account, with the Favorited app on your phone</td><td>The App Store or Google Play</td></tr>
+    <tr><td>Favorited Studio for Windows</td><td><a href="https://www.favorited.com/studio/download">favorited.com/studio/download</a></td></tr>
+    <tr><td>OBS Studio (free)</td><td><a href="https://obsproject.com">obsproject.com</a>, Windows installer</td></tr>
+    <tr><td>SteelSeries GG, which includes Sonar (free)</td><td><a href="https://steelseries.com/gg">steelseries.com/gg</a>. Works with any headset and mic, not just SteelSeries ones.</td></tr>
+    <tr><td>A headset or headphones, and a mic</td><td>A headset with a mic is easiest. Use headphones, not speakers, so your mic doesn't pick up the stream's own sound.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="studio">Step 1: Install Favorited Studio and sign in</h2>
+<ol>
+  <li>Download Favorited Studio for Windows and run the installer.</li>
+  <li>Open Studio. It shows a QR code: open the Favorited app on your phone and scan it to sign in. The code runs out after a few minutes; if it does, a new one appears.</li>
+  <li>Leave Studio open. You'll come back to pick its camera and microphone in Steps 4 and 6.</li>
+</ol>
+
+<h2 id="obs">Step 2: Install OBS and set it to phone size</h2>
+<p>Viewers watch Favorited on phones, held upright. Set OBS to a tall <strong>1080 &times; 1920</strong> picture at <strong>30 frames per second</strong> so your stream fills the whole phone screen.</p>
+<ol>
+  <li>Install OBS Studio and open it. The first time it offers the <strong>Auto-Configuration Wizard</strong>: click <strong>Cancel</strong>. You'll set it by hand.</li>
+  <li>Click <strong>File &rarr; Settings</strong> (or <strong>Settings</strong> in the <strong>Controls</strong> box at the bottom right).</li>
+  <li>Click <strong>Video</strong> on the left and set:
+    <table>
+      <thead><tr><th>Setting</th><th>Set it to</th></tr></thead>
+      <tbody>
+        <tr><td>Base (Canvas) Resolution</td><td><strong>1080x1920</strong> (type it in)</td></tr>
+        <tr><td>Output (Scaled) Resolution</td><td><strong>1080x1920</strong> (type it in)</td></tr>
+        <tr><td>Common FPS Values</td><td><strong>30</strong></td></tr>
+      </tbody>
+    </table>
+    <figure><img src="../snowpatrol/img/obs-video.jpg" width="986" height="774" alt="OBS Settings, Video: Base and Output resolution 1080x1920, aspect ratio 9:16, 30 FPS" loading="lazy"><figcaption>Video settings (this picture is from a Mac; Windows looks the same).</figcaption></figure>
+  </li>
+  <li>Click <strong>Audio</strong> on the left. Set <strong>Desktop Audio</strong> and <strong>Mic/Auxiliary Audio</strong> to <strong>Disabled</strong>. Your sound goes to Favorited through Sonar (Step 6), not through OBS, and leaving these on can cause echo if you ever record.</li>
+  <li>Click <strong>OK</strong>. The preview in the middle of OBS turns into a tall rectangle.</li>
+</ol>
+
+<h2 id="scene">Step 3: Build your first scene in OBS</h2>
+<p>A <strong>scene</strong> is one layout of your stream (for example &ldquo;Just chatting&rdquo; or &ldquo;Gaming&rdquo;). Each scene is made of <strong>sources</strong>: your camera, a game, a picture, some text. You switch scenes in the <strong>Scenes</strong> box and add things in the <strong>Sources</strong> box, both at the bottom of OBS.</p>
+<h3>Add things to your scene</h3>
+<ol>
+  <li>In <strong>Sources</strong>, click <strong>+</strong> and pick what to add:
+    <table>
+      <thead><tr><th>Pick</th><th>For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Video Capture Device</strong></td><td>A webcam, or a camera or capture card plugged into the PC</td></tr>
+        <tr><td><strong>Game Capture</strong></td><td>A PC game (choose &ldquo;Capture specific window&rdquo; and pick the game)</td></tr>
+        <tr><td><strong>Window Capture</strong></td><td>One app window, like a browser</td></tr>
+        <tr><td><strong>Display Capture</strong></td><td>A whole monitor</td></tr>
+        <tr><td><strong>Image</strong></td><td>A background, logo or frame</td></tr>
+        <tr><td><strong>Text (GDI+)</strong></td><td>Words on screen, like &ldquo;!commands in chat&rdquo;</td></tr>
+        <tr><td><strong>Browser</strong></td><td>Alerts and widgets from stream tools (they give you a web address to paste)</td></tr>
+      </tbody>
+    </table>
+  </li>
+  <li>Give it a name, click <strong>OK</strong>, choose its settings and click <strong>OK</strong> again.</li>
+</ol>
+<h3>Arrange them</h3>
+<ul>
+  <li><strong>Order matters:</strong> sources higher in the list sit on top. Keep backgrounds at the bottom of the list and text, alerts and your camera above them. Drag sources up and down to change it.</li>
+  <li><strong>Move and resize</strong> by dragging in the preview. Drag a corner to resize; hold <strong>Shift</strong> to resize freely.</li>
+  <li><strong>Fill the screen:</strong> right-click a source &rarr; <strong>Transform &rarr; Fit to screen</strong> (<strong>Ctrl + F</strong>). For exact numbers use <strong>Transform &rarr; Edit Transform</strong> (<strong>Ctrl + E</strong>).</li>
+  <li><strong>Crop</strong> by holding <strong>Alt</strong> while you drag an edge.</li>
+  <li><strong>Hide</strong> something without deleting it with the eye icon. Use the padlock to <strong>lock</strong> it so you don't move it by accident.</li>
+</ul>
+<p class="note">Most cameras and games are wide. In a tall frame, either make them fill the width and leave room above and below for chat-friendly extras, or crop the sides off with <strong>Alt</strong>-drag so they fill more of the height.</p>
+<figure class="narrow"><img src="../snowpatrol/img/obs-edit-transform.jpg" width="881" height="764" alt="OBS Edit Transform window with Position and Size boxes" loading="lazy"><figcaption>Edit Transform: exact position and size for a source.</figcaption></figure>
+
+<h2 id="vcam">Step 4: Send OBS into Favorited Studio</h2>
+<ol>
+  <li>In OBS, click <strong>Start Virtual Camera</strong> in the <strong>Controls</strong> box at the bottom right.</li>
+  <li>In Favorited Studio, choose <strong>OBS Virtual Camera</strong> as your camera (video source).</li>
+  <li>Studio's preview now shows exactly what OBS shows. Anything you change in OBS shows up in Studio straight away.</li>
+</ol>
+<figure class="tiny"><img src="../snowpatrol/img/obs-controls.jpg" width="254" height="272" alt="The OBS Controls box with the Start Virtual Camera button" loading="lazy"></figure>
+<p class="note">If Studio shows a black or &ldquo;no signal&rdquo; picture, OBS is closed or the Virtual Camera isn't started. Start it first, then pick it in Studio.</p>
+
+<h2 id="sonar">Step 5: Set up SteelSeries Sonar</h2>
+<p>Sonar gives your PC separate sound <strong>channels</strong>, and lets you mix them twice: once for your headset (<strong>Personal mix</strong>) and once for your viewers (<strong>Stream mix</strong>). That's how you can hear your game loud while viewers hear it quiet, or keep a friend's voice off the stream.</p>
+<h3>Install and switch it on</h3>
+<ol>
+  <li>Install <strong>SteelSeries GG</strong> and open it. Click <strong>Sonar</strong> and follow its setup: pick your headset as the <strong>output</strong> (what you listen on) and your mic as the <strong>input</strong>.</li>
+  <li>In Sonar's <strong>Mixer</strong>, turn on <strong>Streamer mode</strong> (the switch at the top). The mixer now shows two rows of sliders: your <strong>Personal mix</strong> and the <strong>Stream mix</strong>.</li>
+</ol>
+<h3>The channels</h3>
+<p>Sonar adds these sound devices to Windows. Every app plays into one of them:</p>
+<table>
+  <thead><tr><th>Channel (Windows device)</th><th>Put this on it</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Game</strong> (SteelSeries Sonar - Gaming)</td><td>Games. New apps start here unless you move them.</td></tr>
+    <tr><td><strong>Chat</strong> (SteelSeries Sonar - Chat)</td><td>Discord, calls, and Favorited Studio itself (see the tip below)</td></tr>
+    <tr><td><strong>Media</strong> (SteelSeries Sonar - Media)</td><td>Music: Spotify, YouTube</td></tr>
+    <tr><td><strong>Aux</strong> (SteelSeries Sonar - Aux)</td><td>Alert and sound-effect apps, text-to-speech</td></tr>
+    <tr><td><strong>Mic</strong> (SteelSeries Sonar - Microphone)</td><td>Your microphone, cleaned up by Sonar</td></tr>
+    <tr><td><strong>Stream</strong> (SteelSeries Sonar - Stream)</td><td>Not for apps: this is the finished Stream mix you give to Favorited Studio in Step 6</td></tr>
+  </tbody>
+</table>
+<h3>Send each app to its channel</h3>
+<ol>
+  <li>Start the app so it's playing sound (game, Spotify, your alert app).</li>
+  <li>Drag it onto the right channel in Sonar, <strong>or</strong> open Windows <strong>Settings &rarr; System &rarr; Sound &rarr; Volume mixer</strong>, find the app and set its <strong>Output device</strong> to the Sonar channel.</li>
+  <li>Inside some apps you can also pick the output directly (for example Discord: <strong>Settings &rarr; Voice &amp; Video &rarr; Output Device &rarr; SteelSeries Sonar - Chat</strong>).</li>
+</ol>
+<h3>Set the two mixes</h3>
+<p>Each channel has a slider in both rows. Mute a channel in the Stream row and viewers don't hear it, while you still do. A good starting point (this is close to my own):</p>
+<table>
+  <thead><tr><th>Channel</th><th>Stream mix (viewers)</th><th>Personal mix (you)</th></tr></thead>
+  <tbody>
+    <tr><td>Mic</td><td><strong>On, 100%</strong></td><td>Muted (you don't need to hear yourself)</td></tr>
+    <tr><td>Aux (alerts, sounds)</td><td>About 70%</td><td>About 30%</td></tr>
+    <tr><td>Media (music)</td><td>Low, about 5&ndash;10%, so it never drowns out your voice</td><td>Low</td></tr>
+    <tr><td>Game</td><td>Low, or muted if the game has copyrighted music</td><td>Whatever you like</td></tr>
+    <tr><td>Chat (Discord, Studio)</td><td><strong>Muted</strong></td><td>On</td></tr>
+  </tbody>
+</table>
+<p class="note"><strong>Tip: keep Favorited Studio's own sound off the stream.</strong> Studio plays your co-hosts and battle opponents through your headset. In Windows <strong>Volume mixer</strong>, set <strong>Favorited Studio</strong>'s output device to <strong>SteelSeries Sonar - Chat</strong>, and keep Chat muted in the Stream mix. Otherwise viewers can hear an echo of the stream inside the stream.</p>
+<h3>Clean up your mic</h3>
+<p>Open the <strong>Mic</strong> channel in Sonar to try its tools: <strong>noise gate</strong> (cuts sound below a level, like keyboard clicks), <strong>noise cancellation</strong> (ClearCast AI, removes background noise) and an <strong>equalizer</strong> with presets. Turn on one at a time and listen to how it changes.</p>
+
+<h2 id="sound">Step 6: Send the Stream mix into Favorited Studio</h2>
+<ol>
+  <li>In Favorited Studio, go to its audio mixer, where your microphone / audio input is chosen.</li>
+  <li>Choose <strong>SteelSeries Sonar - Stream</strong> as the audio input.</li>
+  <li>Don't also add your headset mic there: it's already inside the Stream mix, and adding it twice makes your voice sound doubled.</li>
+  <li>Talk and play some music: Studio's audio meter should move. If it doesn't, check that Streamer mode is on in Sonar and that Mic isn't muted in the Stream row.</li>
+</ol>
+
+<h2 id="test">Step 7: Test before you go live</h2>
+<ul>
+  <li><strong>Picture:</strong> Studio's preview shows your OBS scene, tall and filling the frame, not squashed or sideways.</li>
+  <li><strong>Voice:</strong> Studio's meter moves when you talk.</li>
+  <li><strong>Music and sounds:</strong> play a song and an alert; the meter moves, and they sound quieter than your voice in the Stream mix.</li>
+  <li><strong>No echo:</strong> Chat is muted in the Stream mix and you're wearing headphones.</li>
+</ul>
+<p>Your first live doesn't have to be long: go live for a minute, say hi, check how it looks in the Favorited app on your phone, then end it and adjust.</p>
+
+<h2 id="every-time">Every time you stream</h2>
+<ol>
+  <li>Open <strong>SteelSeries GG</strong> (it usually starts with Windows) and check <strong>Streamer mode</strong> is on.</li>
+  <li>Open <strong>OBS</strong> and click <strong>Start Virtual Camera</strong>.</li>
+  <li>Open <strong>Favorited Studio</strong>: camera <strong>OBS Virtual Camera</strong>, audio <strong>SteelSeries Sonar - Stream</strong>.</li>
+  <li>Go live.</li>
+</ol>
+
+<h2 id="problems">Fixing problems</h2>
+<table>
+  <thead><tr><th>What you see or hear</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Studio's picture is black</td><td>Open OBS and click <strong>Start Virtual Camera</strong>, then pick <strong>OBS Virtual Camera</strong> in Studio again.</td></tr>
+    <tr><td>The picture is squashed, sideways or has black bars</td><td>Check OBS <strong>Settings &rarr; Video</strong>: both resolutions <strong>1080x1920</strong>.</td></tr>
+    <tr><td>Viewers can't hear you</td><td>Studio's audio input must be <strong>SteelSeries Sonar - Stream</strong>. In Sonar, Streamer mode on and Mic unmuted in the Stream row.</td></tr>
+    <tr><td>Viewers hear an echo, or co-hosts twice</td><td>Use headphones, set Favorited Studio's output to <strong>Sonar - Chat</strong> in Windows Volume mixer, and mute Chat in the Stream mix.</td></tr>
+    <tr><td>Your voice sounds doubled</td><td>Only <strong>Sonar - Stream</strong> should be Studio's input. Remove any extra mic.</td></tr>
+    <tr><td>Music is too loud for viewers</td><td>Lower <strong>Media</strong> in the <strong>Stream</strong> row (not your Personal row).</td></tr>
+    <tr><td>An app's sound is missing from the stream</td><td>Check which Sonar channel it's on (Windows Volume mixer) and that the channel isn't muted in the Stream row.</td></tr>
+    <tr><td>The Sonar devices disappeared</td><td>Restart SteelSeries GG, or restart the PC.</td></tr>
+    <tr><td>Sound gets choppy, or the PC slows down or freezes after a long session</td><td>Restart SteelSeries GG (or the PC) before your next stream. Long sessions can sometimes leave Sonar using a lot of memory.</td></tr>
+  </tbody>
+</table>
+
+</main>
+
+<footer>Written by Battlebudy for people starting out on Favorited. Favorited Studio, OBS Studio and SteelSeries Sonar are made by their own companies; this guide isn't connected with any of them.</footer>
+
+</body>
+</html>
